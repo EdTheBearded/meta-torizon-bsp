@@ -1,10 +1,7 @@
 # Torizon's required kernel settings. linux-qcom merges .cfg fragments, not the
-# .scc files the include adds, so the raw fragments are added for the machines
-# here: torizon.cfg always, the composefs ones when the distro enables them.
+# .scc file the include adds, so the raw fragment is added for the machines here.
 require recipes-kernel/linux/linux-torizon.inc
 SRC_URI:append:ventuno-q = " file://torizon.cfg"
-SRC_URI:append:ventuno-q:cfs-support = " file://composefs.cfg"
-SRC_URI:append:ventuno-q:cfs-signed = " file://composefs-fsverity.cfg"
 
 # linux-qcom checks the kernel out without a branch on purpose (meta-qcom
 # ef0de951: the Qualcomm kernel branches are rewritten at every tag, so the
