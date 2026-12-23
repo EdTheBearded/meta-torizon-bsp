@@ -12,14 +12,6 @@ SRC_URI:append = " \
     ${@bb.utils.contains_any('MACHINE', 'sl1680 lec-mtk-i1200-ufs', 'file://torizon.cfg', '', d)} \
 "
 
-SRC_URI:append:cfs-support = "\
-    file://composefs.scc \
-"
-
-SRC_URI:append:cfs-signed = "\
-    file://composefs-fsverity.scc \
-"
-
 KBUILD_BUILD_VERSION .= "-Torizon"
 
 do_amend_preempt_rt_commits() {

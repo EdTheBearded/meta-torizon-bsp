@@ -1,10 +1,7 @@
 # Torizon required kernel settings. linux-qcom merges .cfg fragments, not the
-# .scc files the include adds, so the raw fragments are added for the machines
-# here: torizon.cfg always, the composefs ones when the distro enables them.
+# .scc file the include adds, so the raw fragment is added for the machines here.
 require recipes-kernel/linux/linux-torizon.inc
 SRC_URI:append:qcom = " file://torizon.cfg"
-SRC_URI:append:qcom:cfs-support = " file://composefs.cfg"
-SRC_URI:append:qcom:cfs-signed = " file://composefs-fsverity.cfg"
 
 # A process killed in the middle of a FastRPC invoke (a container removed with
 # docker rm -f, or one hit by the OOM killer) leaks its fastrpc user and its
