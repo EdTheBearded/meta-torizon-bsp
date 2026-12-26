@@ -63,3 +63,20 @@ In an existing build that uses the former combined layer, replace its single
    **`meta-torizon-bsp`**.
 4. **Or just use the manifest.** The `toradex-manifest` (`repo init … && repo
    sync`) already fetches both layers in the correct layout.
+
+## Converting the composefs signing key
+
+This applies to `torizon-signed` builds that keep using an existing key pair,
+from Torizon OS 7 or from an earlier build of Torizon OS 8. Those secret keys
+are wrapped over two lines, and signing now fails with `Invalid ed25519 secret
+key`. Convert the file once, in `CFS_SIGN_KEYDIR` (by default `keys/ostree` in
+the build directory). For a key named `cfs-dev`:
+
+```shell
+$ (umask 077; tr -d '[:space:]' < cfs-dev.sec > cfs-dev.tmp) && mv cfs-dev.tmp cfs-dev.sec
+```
+
+Keep the file name, and keep the `.pub` file next to it, which doesn't change.
+If either file is missing, the build may generate a new pair over the other one,
+and devices that trust the old key would reject updates signed with the new one.
+Set `CFS_GENERATE_KEYS = "0"` to make sure that your own key is never replaced.
