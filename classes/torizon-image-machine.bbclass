@@ -32,6 +32,7 @@ UBOOT_BINARY_OTA_IGNORE:verdin-imx95 = "1"
 UBOOT_BINARY_OTA_IGNORE:genericx86-64 = "1"
 UBOOT_BINARY_OTA_IGNORE:lino-imx93 = "1"
 UBOOT_BINARY_OTA_IGNORE:toradex-osm-imx93 = "1"
+UBOOT_BINARY_OTA_IGNORE:toradex-osm-imx95 = "1"
 
 # from classes/image_type_torizon.bbclass : TorizonCore Builder signing
 
