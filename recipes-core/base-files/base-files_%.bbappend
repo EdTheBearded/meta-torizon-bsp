@@ -15,8 +15,8 @@ do_install:append:beagley-ai() {
 }
 
 remove_dev_root_from_fstab() {
-  # Get rid of the /dev/root entry in fstab to avoid errors from
-  # systemd-remount-fs.
+  # Avoid errors from systemd-remount-fs. meta-updater removes the entry too,
+  # but before the machine-specific fstab files above are installed.
   sed -i -e '\#^ */dev/root#d' ${D}${sysconfdir}/fstab
 }
 
