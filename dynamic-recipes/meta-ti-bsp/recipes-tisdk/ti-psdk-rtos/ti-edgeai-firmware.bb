@@ -1,8 +1,9 @@
 # Vendored from meta-edgeai (git.ti.com/git/edgeai/meta-edgeai) at 9d6653bbc074e0c7466d8bd2979b81146039308e
 SUMMARY = "TI RTOS prebuilt binary firmware images for EdgeAI"
 
-LICENSE = "TI-TFL"
-LIC_FILES_CHKSUM = "file://${COREBASE}/../meta-ti/meta-ti-bsp/licenses/TI-TFL;md5=a1b59cb7ba626b9dbbcbf00f3fbc438a"
+LICENSE = "LicenseRef-TI-TFL"
+LICENSE_PATH += "${LAYERDIR_meta-ti-bsp}/licenses"
+LIC_FILES_CHKSUM = "file://${LAYERDIR_meta-ti-bsp}/licenses/TI-TFL;md5=a1b59cb7ba626b9dbbcbf00f3fbc438a"
 
 COMPATIBLE_MACHINE = "j721e|j721s2|j784s4|j722s|j742s2"
 
